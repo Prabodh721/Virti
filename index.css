@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+@layer base {
+  :root {
+    --vi-canvas: #f8fafc;
+    --vi-surface: #ffffff;
+    --vi-surface-muted: #f1f5f9;
+    --vi-border: #e2e8f0;
+    --vi-text: #0f172a;
+    --vi-subtext: #475569;
+    --vi-primary: #0a66c2;
+    --vi-primary-hover: #004182;
+    --vi-indigo: #4f46e5;
+    --vi-success: #057642;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--vi-canvas);
+    color: var(--vi-text);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--vi-text);
+    background-color: var(--vi-canvas);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #0a66c2;
+    outline-offset: 2px;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slideUp {
+  animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(241, 245, 249, 0.6) 0%,
+    rgba(226, 232, 240, 0.9) 50%,
+    rgba(241, 245, 249, 0.6) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+
+.vi-card {
+  background-color: #ffffff;
+  border: 1px solid rgb(226 232 240 / 0.9);
+  box-shadow: 0 1px 2px 0 rgb(15 23 42 / 0.04);
+}
+
+.vi-card-interactive {
+  background-color: #ffffff;
+  border: 1px solid rgb(226 232 240 / 0.9);
+  box-shadow: 0 1px 2px 0 rgb(15 23 42 / 0.04);
+  transition: border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vi-card-interactive:hover {
+  border-color: rgb(14 165 233 / 0.45);
+  box-shadow: 0 14px 32px -12px rgb(10 102 194 / 0.14);
+}
+
+.vi-navy-stage {
+  background: radial-gradient(ellipse 80% 60% at 65% 25%, rgba(14, 165, 233, 0.16), transparent 65%),
+    radial-gradient(ellipse 65% 55% at 15% 85%, rgba(10, 102, 194, 0.22), transparent 60%),
+    linear-gradient(155deg, #040915 0%, #081229 52%, #0c1d42 100%);
+}
+
+.vi-navy-glass {
+  background: linear-gradient(160deg, rgba(15, 31, 64, 0.88), rgba(9, 20, 44, 0.94));
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  box-shadow: 0 20px 44px -18px rgba(2, 6, 23, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fadeIn,
+  .animate-slideUp,
+  .animate-scaleIn,
+  .animate-shimmer {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  nav,
+  button,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  #printable-certificate {
+    border: 6px solid #1e1b4b !important;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+    margin: 0 auto !important;
+  }
+
+  #printable-guide,
+  #printable-offer {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+  }
+}
